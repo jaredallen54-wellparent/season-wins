@@ -2,7 +2,7 @@
 
 A small web page for a friend group. Everyone picks **Over** or **Under** on all 30 NBA win totals before opening night. A live leaderboard scores everyone as the season goes. There are no accounts: each player gets a random **edit code** instead.
 
-- **Site:** plain HTML/CSS/JS with no build step, at **https://season-wins.web.app** (Firebase Hosting, free). The old GitHub Pages address forwards there and carries over each device's saved sign-in.
+- **Site:** plain HTML/CSS/JS with no build step, at **https://season-wins.web.app** (Firebase Hosting, free).
 - **Shared data:** **Firebase Realtime Database**, free "Spark" plan. Security comes from `database.rules.json`, which the database enforces itself.
 - **Standings:** a GitHub Action fetches the W–L records (ESPN first, NBA.com as backup) and commits `standings.json`. The admin can also enter standings by hand.
 - **Picks lock:** Tue **Oct 20, 2026 at 2:55 PM ET**, five minutes before the first tip-off (Celtics at Pistons, 3:00 PM ET on NBC). The database enforces the lock, so changing the page code can't get around it. The admin can still edit afterwards.
@@ -20,12 +20,12 @@ A small web page for a friend group. Everyone picks **Over** or **Under** on all
 6. Put that block into [`js/firebase-config.js`](js/firebase-config.js), replacing `null`. Make sure it includes the `databaseURL` line. The config is meant to be public; the rules are what protect the game.
 
 ### 2. GitHub (hosting and the weekly standings job)
-1. Create a **public** repository, e.g. `season-wins`. Free GitHub Pages needs a public repo.
+1. Create a repository, e.g. `season-wins`.
 2. Push this folder to it (or ask Claude to).
-3. In the repo, go to **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions**.
+3. Add the `FIREBASE_SERVICE_ACCOUNT` secret (see section 5).
 4. Go to **Settings → Actions → General → Workflow permissions** and choose **Read and write permissions**. This lets the bot commit `standings.json`.
 5. Go to the **Actions** tab, open **Standings + deploy**, and click **Run workflow**. Tick **dry run** the first time: it checks that the standings feeds work without saving anything. Then run it again without dry run.
-6. Your link is `https://<your-github-name>.github.io/<repo-name>/`.
+6. Your link is `https://season-wins.web.app/`.
 
 ### 3. Become the admin (do this before sharing the link)
 1. Open `<your link>#/admin`, expand **First-time setup**, and press **Claim admin**. Only the first person to press it becomes admin, ever.
@@ -37,7 +37,7 @@ A small web page for a friend group. Everyone picks **Over** or **Under** on all
 ---
 
 ### 5. Address: season-wins.web.app
-The GitHub Action publishes to Firebase Hosting when the repo has a `FIREBASE_SERVICE_ACCOUNT` secret (a Google Cloud service-account key with the **Firebase Hosting Admin** and **API Keys Viewer** roles). Once that works, GitHub Pages serves only a forwarding page (`redirect/`). Without the secret, GitHub Pages keeps serving the full site.
+The GitHub Action publishes to Firebase Hosting when the repo has a `FIREBASE_SERVICE_ACCOUNT` secret (a Google Cloud service-account key with the **Firebase Hosting Admin** and **API Keys Viewer** roles). The workflow fails if the secret is missing. (GitHub Pages is no longer published; the old address keeps whatever forwarding page it last received until Pages is turned off in the repo settings.)
 
 ## Day-to-day
 

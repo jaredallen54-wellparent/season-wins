@@ -25,7 +25,7 @@ NBA.com schedule JSON ┘                                        │
 - **Workflow:** `.github/workflows/site.yml`, named **"Standings + deploy"**. It has three jobs:
   1. `test` runs the unit tests (scoring, team-name mapping, feed parsers).
   2. `standings` runs `node scripts/fetch-standings.mjs`, then commits `standings.json` back to `main` as **standings-bot** with the message "Update standings". That commit only happens if the file changed.
-  3. `deploy` checks out the latest `main`, which includes the new standings, and publishes `index.html`, `css/`, `js/` and `standings.json`. It goes to Firebase Hosting (season-wins.web.app). GitHub Pages serves a page that forwards to that address.
+  3. `deploy` checks out the latest `main`, which includes the new standings, and publishes `index.html`, `css/`, `js/` and `standings.json`. It goes to Firebase Hosting (season-wins.web.app).
 - **Fetch script:** `scripts/fetch-standings.mjs`.
   - Tries ESPN first (`site.api.espn.com/.../standings?season=2027`).
   - Falls back to the NBA.com full-season schedule, counting final scores of regular-season games (game IDs starting `002`).
